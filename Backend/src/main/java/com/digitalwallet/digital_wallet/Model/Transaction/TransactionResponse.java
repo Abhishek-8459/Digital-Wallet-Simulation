@@ -1,0 +1,47 @@
+package com.digitalwallet.digital_wallet.Model.Transaction;
+
+public class TransactionResponse {
+    private String status;
+    private String message;
+    private String transactionId;
+//    private Double balanceAfterTransaction;
+
+    public TransactionResponse(String status, String message, String transactionId) {
+        this.status = status;
+        this.message = message;
+        this.transactionId = transactionId;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
+//    public Double getBalanceAfterTransaction() {
+//        return balanceAfterTransaction;
+//    }
+//
+//    public void setBalanceAfterTransaction(Double balanceAfterTransaction) {
+//        this.balanceAfterTransaction = balanceAfterTransaction;
+//    }
+    // constructors, getters, setters
+}
