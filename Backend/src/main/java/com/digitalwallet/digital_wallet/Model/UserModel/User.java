@@ -14,7 +14,7 @@ public class User {
     private String id;
     private String username;
     private String password;
-    private int mobileNo;
+    private long mobileNo;
     private String mpin;
     private int balance;
     @OneToMany
@@ -65,7 +65,7 @@ public class User {
         this.password = password;
     }
 
-    public int getMobileNo() {
+    public long getMobileNo() {
         return mobileNo;
     }
 

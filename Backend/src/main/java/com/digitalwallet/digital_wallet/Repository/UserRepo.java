@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface UserRepo extends JpaRepository<User,String> {
     public User findByUsername(String Username);
 //    public void updateBalance(String id , int balance);
+
+
 }

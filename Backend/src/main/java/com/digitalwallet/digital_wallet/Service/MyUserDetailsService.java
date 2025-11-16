@@ -1,9 +1,11 @@
 package com.digitalwallet.digital_wallet.Service;
 
 import com.digitalwallet.digital_wallet.Model.UserModel.User;
+import com.digitalwallet.digital_wallet.Model.UserModel.UserBalance;
 import com.digitalwallet.digital_wallet.Model.UserModel.UserPrinciple;
 import com.digitalwallet.digital_wallet.Repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -23,4 +25,6 @@ public class MyUserDetailsService implements UserDetailsService {
 
         return new UserPrinciple(user);
     }
+
+
 }

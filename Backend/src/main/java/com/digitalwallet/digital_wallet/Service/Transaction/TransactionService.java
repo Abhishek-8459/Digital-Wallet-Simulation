@@ -1,7 +1,6 @@
 package com.digitalwallet.digital_wallet.Service.Transaction;
 
 import com.digitalwallet.digital_wallet.Model.Transaction.*;
-import com.digitalwallet.digital_wallet.Model.UserModel.Friend;
 import com.digitalwallet.digital_wallet.Model.UserModel.User;
 import com.digitalwallet.digital_wallet.Repository.TransactionRepo;
 import com.digitalwallet.digital_wallet.Repository.UserRepo;
@@ -13,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.*;
 
 @Service
@@ -118,5 +116,56 @@ public class TransactionService {
             transactionRepo.save(transaction);
             return transaction.getTransactionId();
         }
+
+        public List<TransactionView> transactionResponseList(Authentication authentication){
+            UserDetails ud = (UserDetails) authentication.getPrincipal();
+            User user = userRepo.findByUsername(ud.getUsername());
+            String id = user.getId();
+            List<Transaction> transactions = transactionRepo.findBySender(id);
+            List<TransactionView> listOfTransaction = new ArrayList<>();
+            for(Transaction t : transactions){
+                TransactionView temp = new TransactionView();
+                temp.setDetails(t.getReason());
+                temp.setId(t.getTransactionId());
+                temp.setDate(t.getDate());
+                temp.setAmount(t.getAmount());
+                temp.setStatus(t.getReason());
+                temp.setType("Debit");
+                listOfTransaction.add(temp);
+            }
+
+             transactions = transactionRepo.findByReceiver(id);
+
+            for(Transaction t : transactions){
+                TransactionView temp = new TransactionView();
+                temp.setDetails(t.getReason());
+                temp.setId(t.getTransactionId());
+                temp.setDate(t.getDate());
+                temp.setAmount(t.getAmount());
+                temp.setStatus(t.getReason());
+                temp.setType("Credit");
+                listOfTransaction.add(temp);
+            }
+            return listOfTransaction;
+        }
+
+        public ReceiverVerify ReceiverVerify(Authentication authentication , String receiverId) throws UserNotFoundException {
+            ReceiverVerify rv = new ReceiverVerify();
+            User user = userRepo.findById(receiverId).orElse(null);
+            if (user == null){
+                throw new UserNotFoundException("Invalid id");
+            }
+            rv.setReceiverId(receiverId);
+            rv.setReceiverUsername(user.getUsername());
+
+            UserDetails ud = (UserDetails) authentication.getPrincipal();
+            user = userRepo.findByUsername(ud.getUsername());
+
+            rv.setSenderId(user.getId());
+            rv.setSenderUsername(ud.getUsername());
+
+            return rv;
+
+    }
 
 }
