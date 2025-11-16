@@ -151,6 +151,7 @@ public class TransactionService {
 
         public ReceiverVerify ReceiverVerify(Authentication authentication , String receiverId) throws UserNotFoundException {
             ReceiverVerify rv = new ReceiverVerify();
+            receiverId = receiverId+"@wallet";
             User user = userRepo.findById(receiverId).orElse(null);
             if (user == null){
                 throw new UserNotFoundException("Invalid id");
